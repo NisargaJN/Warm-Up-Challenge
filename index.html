@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CookMate — Your Daily Cooking To-Do List</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>CookMate</h1>
+      <p class="tagline">Your AI-powered daily cooking planner</p>
+    </header>
+
+    <!-- INPUT SECTION -->
+    <section id="input-section" class="card">
+      <h2>Tell us about your day</h2>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="day-select">Day of the Week</label>
+          <select id="day-select">
+            <option value="">Select a day...</option>
+            <option value="monday">Monday</option>
+            <option value="tuesday">Tuesday</option>
+            <option value="wednesday">Wednesday</option>
+            <option value="thursday">Thursday</option>
+            <option value="friday">Friday</option>
+            <option value="saturday">Saturday</option>
+            <option value="sunday">Sunday</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="budget-select">Daily Budget</label>
+          <select id="budget-select">
+            <option value="">Select budget...</option>
+            <option value="thrifty">Thrifty (up to $10/day)</option>
+            <option value="moderate">Moderate (up to $20/day)</option>
+            <option value="generous">Generous (up to $35/day)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Dietary Preferences</label>
+          <div class="checkbox-group">
+            <label class="chip">
+              <input type="checkbox" id="pref-vegetarian" value="vegetarian">
+              <span>Vegetarian</span>
+            </label>
+            <label class="chip">
+              <input type="checkbox" id="pref-quick" value="quick">
+              <span>Quick (&lt;15 min)</span>
+            </label>
+            <label class="chip">
+              <input type="checkbox" id="pref-healthy" value="healthy">
+              <span>Healthy</span>
+            </label>
+            <label class="chip">
+              <input type="checkbox" id="pref-comfort" value="comfort">
+              <span>Comfort Food</span>
+            </label>
+            <label class="chip">
+              <input type="checkbox" id="pref-protein" value="protein">
+              <span>High Protein</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="people-count">People to Serve</label>
+          <div class="stepper">
+            <button type="button" id="people-minus" class="stepper-btn">-</button>
+            <span id="people-count" class="stepper-value">1</span>
+            <button type="button" id="people-plus" class="stepper-btn">+</button>
+          </div>
+        </div>
+      </div>
+
+      <button id="generate-btn" class="primary-btn" disabled>Generate My Meal Plan</button>
+    </section>
+
+    <!-- RESULTS SECTION (hidden by default) -->
+    <section id="results-section" class="hidden">
+      <div class="results-header">
+        <h2 id="results-title">Your Meal Plan</h2>
+        <button id="regenerate-btn" class="secondary-btn">Generate Again</button>
+      </div>
+
+      <!-- Meal Plan Cards -->
+      <div class="meal-plan-grid">
+        <div class="meal-card" id="breakfast-card">
+          <div class="meal-badge breakfast">Breakfast</div>
+          <h3 id="breakfast-name"></h3>
+          <div class="meal-meta">
+            <span id="breakfast-time"></span>
+            <span id="breakfast-calories"></span>
+          </div>
+          <ul id="breakfast-ingredients" class="ingredient-list"></ul>
+          <div id="breakfast-substitutions" class="substitution-section hidden"></div>
+        </div>
+
+        <div class="meal-card" id="lunch-card">
+          <div class="meal-badge lunch">Lunch</div>
+          <h3 id="lunch-name"></h3>
+          <div class="meal-meta">
+            <span id="lunch-time"></span>
+            <span id="lunch-calories"></span>
+          </div>
+          <ul id="lunch-ingredients" class="ingredient-list"></ul>
+          <div id="lunch-substitutions" class="substitution-section hidden"></div>
+        </div>
+
+        <div class="meal-card" id="dinner-card">
+          <div class="meal-badge dinner">Dinner</div>
+          <h3 id="dinner-name"></h3>
+          <div class="meal-meta">
+            <span id="dinner-time"></span>
+            <span id="dinner-calories"></span>
+          </div>
+          <ul id="dinner-ingredients" class="ingredient-list"></ul>
+          <div id="dinner-substitutions" class="substitution-section hidden"></div>
+        </div>
+      </div>
+
+      <!-- Grocery List -->
+      <div class="card grocery-card">
+        <h2>Grocery List</h2>
+        <div id="grocery-list" class="grocery-grid"></div>
+        <div id="grocery-total" class="grocery-total"></div>
+      </div>
+
+      <!-- Budget Feasibility -->
+      <div class="card budget-card">
+        <h2>Budget Feasibility</h2>
+        <div id="budget-status" class="budget-status"></div>
+        <div class="budget-bar-container">
+          <div id="budget-bar" class="budget-bar"></div>
+        </div>
+        <div id="budget-details" class="budget-details"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="recipes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
